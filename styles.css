@@ -1,19 +1,154 @@
 
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    background-color: lightblue;
-    text-align: center;
-    font-family: Arial;
-    margin-top: 100px;
+    font-family: Arial, sans-serif;
+    background: #faf8f3;
+    color: #292929;
 }
 
-h1 {
-    color: darkblue;
-}
-
-button {
-    background-color: green;
+header {
+    background: #24352c;
     color: white;
-    padding: 12px 25px;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #f3c77b;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #f3c77b;
+}
+
+.hero {
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background: #e8e2d5;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #24352c;
+}
+
+.hero p {
+    margin: 20px 0;
+    font-size: 17px;
+}
+
+.btn, button {
+    display: inline-block;
+    background: #b47736;
+    color: white;
     border: none;
+    padding: 12px 22px;
+    border-radius: 5px;
+    text-decoration: none;
     cursor: pointer;
+}
+
+section {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 30px;
+    color: #24352c;
+}
+
+.categories, .book-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.categories div {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+#search {
+    width: 80%;
+    max-width: 500px;
+    padding: 13px;
+    margin-bottom: 30px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.book-card {
+    width: 220px;
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000015;
+}
+
+.book-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+}
+
+.book-card h3, .book-card p {
+    margin: 12px 0;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+
+#cart {
+    background: #eee9df;
+}
+
+#cart-items p {
+    margin: 10px;
+}
+
+footer {
+    background: #24352c;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
 }
