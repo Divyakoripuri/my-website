@@ -23,7 +23,7 @@ pipeline {
 
                     docker run -d \
                     --name my-website-container \
-                    -p 8085:80 \
+                    -p 80:80 \
                     my-website:latest
                 '''
             }
@@ -31,7 +31,7 @@ pipeline {
 
         stage('Verify Website') {
             steps {
-                sh 'curl -f http://localhost:8085'
+                sh 'curl -f http://localhost/'
             }
         }
     }
