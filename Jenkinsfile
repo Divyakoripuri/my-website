@@ -31,7 +31,7 @@ pipeline {
 
         stage('Verify Website') {
             steps {
-                sh 'curl -f http://localhost/'
+                sh 'curl -f http://localhost:8085'
             }
         }
     }
