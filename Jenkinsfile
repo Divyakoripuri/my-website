@@ -23,7 +23,7 @@ pipeline {
 
                     docker run -d \
                     --name my-website-container \
-                    -p 80:80 \
+                    -p 8085:80 \
                     my-website:latest
                 '''
             }
