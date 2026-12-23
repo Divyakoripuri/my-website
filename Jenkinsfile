@@ -11,16 +11,14 @@ pipeline {
             post {
                 success {
                     emailext(
-                        to: 'koripuridivya01@gmail.com
-',
+                        to: 'koripuridivya01@gmail.com',
                         subject: 'SUCCESS: Checkout',
                         body: 'GitHub source code downloaded successfully!'
                     )
                 }
                 failure {
                     emailext(
-                        to: 'koripuridivya01@gmail.com
-',
+                        to: 'koripuridivya01@gmail.com',
                         subject: 'FAILED: Checkout',
                         body: 'GitHub checkout failed!'
                     )
@@ -35,16 +33,14 @@ pipeline {
             post {
                 success {
                     emailext(
-                        to: 'koripuridivya01@gmail.com
-',
+                        to: 'koripuridivya01@gmail.com',
                         subject: 'SUCCESS: Docker Image Build',
                         body: 'Docker image created successfully!'
                     )
                 }
                 failure {
                     emailext(
-                        to: 'koripuridivya01@gmail.com
-',
+                        to: 'koripuridivya01@gmail.com',
                         subject: 'FAILED: Docker Image Build',
                         body: 'Docker image build failed!'
                     )
@@ -66,16 +62,14 @@ pipeline {
             post {
                 success {
                     emailext(
-                        to: 'koripuridivya01@gmail.com
-',
+                        to: 'koripuridivya01@gmail.com',
                         subject: 'SUCCESS: Docker Deployment',
                         body: 'Docker container deployed successfully on port 80!'
                     )
                 }
                 failure {
                     emailext(
-                        to: 'koripuridivya01@gmail.com
-',
+                        to: 'koripuridivya01@gmail.com',
                         subject: 'FAILED: Docker Deployment',
                         body: 'Docker container deployment failed!'
                     )
@@ -90,16 +84,14 @@ pipeline {
             post {
                 success {
                     emailext(
-                        to: 'koripuridivya01@gmail.com
-',
+                        to: 'koripuridivya01@gmail.com',
                         subject: 'SUCCESS: Website Verification',
                         body: 'Website is running successfully!'
                     )
                 }
                 failure {
                     emailext(
-                        to: 'koripuridivya01@gmail.com
-',
+                        to: 'koripuridivya01@gmail.com',
                         subject: 'FAILED: Website Verification',
                         body: 'Website verification failed!'
                     )
