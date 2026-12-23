@@ -1,4 +1,4 @@
-
+```groovy
 pipeline {
     agent any
 
@@ -8,11 +8,43 @@ pipeline {
             steps {
                 checkout scm
             }
+            post {
+                success {
+                    emailext(
+                        to: 'your-email@gmail.com',
+                        subject: 'SUCCESS: Checkout',
+                        body: 'GitHub source code downloaded successfully!'
+                    )
+                }
+                failure {
+                    emailext(
+                        to: 'your-email@gmail.com',
+                        subject: 'FAILED: Checkout',
+                        body: 'GitHub checkout failed!'
+                    )
+                }
+            }
         }
 
         stage('Build Docker Image') {
             steps {
                 sh 'docker build -t my-website:latest .'
+            }
+            post {
+                success {
+                    emailext(
+                        to: 'your-email@gmail.com',
+                        subject: 'SUCCESS: Docker Image Build',
+                        body: 'Docker image created successfully!'
+                    )
+                }
+                failure {
+                    emailext(
+                        to: 'your-email@gmail.com',
+                        subject: 'FAILED: Docker Image Build',
+                        body: 'Docker image build failed!'
+                    )
+                }
             }
         }
 
@@ -27,11 +59,43 @@ pipeline {
                     my-website:latest
                 '''
             }
+            post {
+                success {
+                    emailext(
+                        to: 'your-email@gmail.com',
+                        subject: 'SUCCESS: Docker Deployment',
+                        body: 'Docker container deployed successfully on port 80!'
+                    )
+                }
+                failure {
+                    emailext(
+                        to: 'your-email@gmail.com',
+                        subject: 'FAILED: Docker Deployment',
+                        body: 'Docker container deployment failed!'
+                    )
+                }
+            }
         }
 
         stage('Verify Website') {
             steps {
                 sh 'curl -f http://localhost/'
+            }
+            post {
+                success {
+                    emailext(
+                        to: 'your-email@gmail.com',
+                        subject: 'SUCCESS: Website Verification',
+                        body: 'Website is running successfully!'
+                    )
+                }
+                failure {
+                    emailext(
+                        to: 'your-email@gmail.com',
+                        subject: 'FAILED: Website Verification',
+                        body: 'Website verification failed!'
+                    )
+                }
             }
         }
     }
@@ -45,3 +109,5 @@ pipeline {
         }
     }
 }
+```
+
